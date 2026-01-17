@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Datos/Datos.csproj" />
+  <Project Path="Entities/Entities.csproj" />
+  <Project Path="GestorStock/GestorStock.csproj" />
+  <Project Path="IntegracionAfip/IntegracionAfip.csproj" />
+  <Project Path="Negocio/Negocio.csproj" />
+</Solution>
