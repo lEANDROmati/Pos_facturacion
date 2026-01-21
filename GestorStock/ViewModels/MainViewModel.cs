@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GestorStock.Views;
 using Microsoft.Extensions.DependencyInjection;
 using Negocio.Interfaces;
 using System;
@@ -19,6 +20,9 @@ namespace GestorStock.ViewModels
 
         [ObservableProperty]
         private object _vistaActual;
+
+        [ObservableProperty]
+        private string _tituloVista;
 
         public MainViewModel(ISesionManager ServiciosesionManager, IServiceProvider serviceProvider)
         {
@@ -49,6 +53,20 @@ namespace GestorStock.ViewModels
 
                 // Aquí agregaremos los otros casos (Productos, Ventas...)
                 // case nameof(ProductosViewModel): ...
+                case nameof(ProductoViewModel):
+                    // 1. Pedimos la VISTA (El diseño XAML)
+                    var viewProd = _serviceProvider.GetRequiredService<ProductoView>();
+
+                    // 2. Pedimos el VIEWMODEL (La lógica con BD)
+                    var vmProd = _serviceProvider.GetRequiredService<ProductoViewModel>();
+
+                    // 3. Los conectamos
+                    viewProd.DataContext = vmProd;
+
+                    // 4. Mostramos
+                    VistaActual = viewProd;
+                    TituloVista = "Gestión de Productos";
+                    break;
 
                 default:
                     break;

@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Negocio
+namespace Negocio.Servicios
 {
     public class ServicioSeguridad : IServicioSeguridad
     {

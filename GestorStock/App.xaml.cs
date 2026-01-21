@@ -3,8 +3,8 @@ using GestorStock.ViewModels;
 using GestorStock.Views;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Negocio;
 using Negocio.Interfaces;
+using Negocio.Servicios;
 using System;
 using System.Configuration;
 using System.Data;
@@ -39,6 +39,8 @@ namespace GestorStock
             //servicios e intefaces
             services.AddScoped<IServicioSeguridad, ServicioSeguridad>();
             services.AddSingleton<ISesionManager, ServicioSesionManager>();
+            services.AddScoped<ICatalogoService, CatalogoService>();
+            services.AddScoped<IInventarioService, InventarioService>();
 
 
 
@@ -51,7 +53,10 @@ namespace GestorStock
             services.AddTransient<LoginViewModel>();
 
             services.AddTransient<Views.HomeView>();       
-            services.AddTransient<ViewModels.HomeViewModel>(); 
+            services.AddTransient<ViewModels.HomeViewModel>();
+
+            services.AddTransient<ProductoViewModel>();
+            services.AddTransient<ProductoView>(); 
 
         }
 
@@ -61,11 +66,14 @@ namespace GestorStock
             base.OnStartup(e);
 
            
-           // var mainWindow = ServiceProvider.GetRequiredService<MainWindow>();
-           // mainWindow.Show();
+            var mainWindow = ServiceProvider.GetRequiredService<MainWindow>();
+            mainWindow.Show();
 
-            var loginWindow = ServiceProvider.GetRequiredService<LoginView>();
-            loginWindow.Show();
+          //  var loginWindow = ServiceProvider.GetRequiredService<LoginView>();
+           // loginWindow.Show();
+
+           // var ProductoWindow = ServiceProvider.GetRequiredService<LogView>();
+           // loginWindow.Show();
         }
     }
 

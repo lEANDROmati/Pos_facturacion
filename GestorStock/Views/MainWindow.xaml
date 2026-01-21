@@ -35,7 +35,10 @@
                         </StackPanel>
                     </Button>
 
-                    <Button Style="{StaticResource BotonMenu}">
+                    <Button Style="{StaticResource BotonMenu}" 
+                            Command="{Binding NavegarCommand}" 
+                            CommandParameter="ProductoViewModel">
+
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource IconoCaja}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" 
                               Width="18" Height="18" Stretch="Uniform"/>

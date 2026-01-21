@@ -28,5 +28,6 @@ namespace GestorStock.Views
                 this.Close();
             };
         }
+     
     }
 }

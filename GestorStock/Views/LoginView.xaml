@@ -1,21 +1,139 @@
 ﻿<Window x:Class="GestorStock.Views.LoginView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Login" Height="300" Width="300" WindowStartupLocation="CenterScreen">
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Acceso al Sistema" Height="500" Width="850"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" WindowStyle="None"
+        Background="White" FontFamily="Segoe UI">
 
-    <StackPanel Margin="20">
-        <TextBlock Text="Bienvenido al Sistema" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+    <Window.Resources>
+        <Style TargetType="Control" x:Key="InputStyle">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border x:Name="border" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="5" Background="White">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#2980b9"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#2980b9"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-        <TextBlock Text="Usuario:"/>
-        <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Height="25" Margin="0,0,0,10"/>
+        <Style TargetType="Button" x:Key="LoginButtonStyle">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="5">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#2980b9" Offset="0"/>
+                                    <GradientStop Color="#2c3e50" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
-        <TextBlock Text="Contraseña:"/>
-        <PasswordBox x:Name="CajaPassword" Height="25" Margin="0,0,0,10"/>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <TextBlock Text="{Binding MensajeError}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <Grid Grid.Column="0">
+            <Image Source="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" 
+                   Stretch="UniformToFill"/>
 
-        <Button Content="INGRESAR" Height="35" 
-                Command="{Binding LoginCommand}" 
-                CommandParameter="{Binding ElementName=CajaPassword}"/>
-    </StackPanel>
+            <Rectangle Fill="Black" Opacity="0.6"/>
+
+            <StackPanel VerticalAlignment="Center" Margin="40">
+                <TextBlock Text="GESTOR STOCK" 
+                           Foreground="White" FontSize="32" FontWeight="Bold" />
+                <TextBlock Text="Sistema Integral de Facturación" 
+                           Foreground="#DDDDDD" FontSize="16" Margin="0,5,0,0"/>
+
+                <Border BorderBrush="White" BorderThickness="0,0,0,2" Width="50" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+
+                <TextBlock Text="Control total de tu inventario, ventas y clientes en un solo lugar." 
+                           Foreground="#CCCCCC" FontSize="14" TextWrapping="Wrap" Margin="0,20,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Column="1" Background="White">
+
+            <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" 
+                    Background="Transparent" BorderThickness="0" FontSize="16" Foreground="#999" Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <StackPanel VerticalAlignment="Center" Margin="40,0">
+
+                <TextBlock Text="Bienvenido" FontSize="26" FontWeight="Bold" Foreground="#333" Margin="0,0,0,5"/>
+                <TextBlock Text="Ingresa tus credenciales para continuar" FontSize="14" Foreground="#777" Margin="0,0,0,30"/>
+
+                <TextBlock Text="USUARIO" FontSize="12" FontWeight="Bold" Foreground="#999" Margin="0,0,0,5"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" 
+                         Style="{StaticResource InputStyle}" Margin="0,0,0,20"/>
+
+                <TextBlock Text="CONTRASEÑA" FontSize="12" FontWeight="Bold" Foreground="#999" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="CajaPassword" 
+                             Style="{StaticResource InputStyle}" Margin="0,0,0,20"/>
+
+                <TextBlock Text="{Binding MensajeError}" 
+                           Foreground="#D32F2F" FontSize="13" TextWrapping="Wrap" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <Button Content="INICIAR SESIÓN" Height="45"
+                        Style="{StaticResource LoginButtonStyle}"
+                        Command="{Binding LoginCommand}" 
+                        CommandParameter="{Binding ElementName=CajaPassword}">
+                    <Button.Effect>
+                        <DropShadowEffect Color="#2980b9" Direction="270" ShadowDepth="3" BlurRadius="10" Opacity="0.3"/>
+                    </Button.Effect>
+                </Button>
+
+                <TextBlock Text="¿Olvidaste tu contraseña?" HorizontalAlignment="Center" Margin="0,20,0,0" 
+                           Foreground="#2980b9" Cursor="Hand" TextDecorations="Underline" FontSize="12"/>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
 </Window>
